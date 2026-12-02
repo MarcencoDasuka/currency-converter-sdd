@@ -31,14 +31,12 @@ jobs:
       - name: Run multi-module microservices test suite (PostgreSQL, RabbitMQ, Redis Testcontainers)
         working-directory: services
         run: |
-          chmod +x mvnw
-          ./mvnw test -B
+          mvn --version
+          mvn test -B
 
       - name: Run legacy monolith regression tests
         working-directory: backend
-        run: |
-          chmod +x mvnw
-          ./mvnw test -B
+        run: mvn test -B
 
   frontend-tests:
     name: Frontend Vitest & Production Build
